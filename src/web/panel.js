@@ -9,7 +9,7 @@ registerSection({
   render: async ({ event }) => {
     const p = await panelFor(event.id);
     return html`
-    <section id="panel-section">
+    <section id="event-panel">
       <h2>Painel</h2>
       <dl id="panel">
         <dt>Confirmados</dt><dd id="panel-confirmed">${p.confirmed}</dd>
