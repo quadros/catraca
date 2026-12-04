@@ -13,7 +13,7 @@ Acordo entre implementador e avaliador. O avaliador executa cada item e registra
 |---|---|---|
 | C01-01 | No clone limpo: `./scripts/up.sh; echo $?` e `curl -s -o /dev/null -w '%{http_code}' $BASE/health` | saída 0 e `200` |
 | C01-02 | Login das 3 contas da seed: `curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -d 'email=org.a@catraca.dev&password=catraca123' $BASE/login` (idem `org.b@…`, `participante@…`) | `302` para `/organizer` (A e B) e para `/` (participante) |
-| C01-03 | Cadastro: `curl -c j -s -o /dev/null -w '%{http_code}' -d 'name=Ana&email=ana+<rnd>@ex.com&password=segredo1' $BASE/signup`; depois `curl -b j -s $BASE/` contém o nome; `curl -b j -X POST $BASE/logout`; `curl -b j -s $BASE/` não contém o nome | `302`; nome presente; após logout ausente |
+| C01-03 | Cadastro: `curl -c j -s -o /dev/null -w '%{http_code}' -d 'name=Ana&email=ana-<rnd>@ex.com&password=segredo1' $BASE/signup`; depois `curl -b j -s $BASE/` contém o nome; `curl -b j -X POST $BASE/logout`; `curl -b j -s $BASE/` não contém o nome | `302`; nome presente; após logout ausente |
 | C01-04 | Cadastro repetido com o mesmo e-mail; cadastro com campos vazios | 422 contendo `E-mail já cadastrado`; 422 contendo `Informe nome, e-mail e senha` |
 | C01-05 | Login com senha errada | 422 contendo `E-mail ou senha inválidos` |
 | C01-06 | Visitante: `curl -s -o /dev/null -w '%{http_code} %{redirect_url}' $BASE/organizer`; participante da seed logado: `curl -b jp -s -o /dev/null -w '%{http_code}' $BASE/organizer` | `302` para `/login?next=…`; `403` |
