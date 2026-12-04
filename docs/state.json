@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T16:27:48.431Z",
+  "updatedAt": "2026-12-04T16:30:46.378Z",
   "statusLegend": {
     "todo": "não iniciada",
     "in_progress": "em implementação",
@@ -53,18 +53,18 @@
       "id": "F05",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "in_review",
+      "status": "done",
       "branch": "feat/F05-api-parceiros",
       "pr": "https://github.com/quadros/catraca/pull/5",
       "docs": "docs/features/F05-api-parceiros/",
-      "latestReport": null
+      "latestReport": "docs/features/F05-api-parceiros/reports/2026-12-04-eval-01.md"
     },
     {
       "id": "F06",
       "name": "Check-in",
       "wave": "W5",
-      "status": "todo",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F06-checkin",
       "pr": null,
       "docs": "docs/features/F06-checkin/",
       "latestReport": null
@@ -73,8 +73,8 @@
       "id": "F07",
       "name": "Cancelamento de evento",
       "wave": "W5",
-      "status": "todo",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F07-cancelamento",
       "pr": null,
       "docs": "docs/features/F07-cancelamento/",
       "latestReport": null
@@ -83,8 +83,8 @@
       "id": "F08",
       "name": "Painel do evento",
       "wave": "W5",
-      "status": "todo",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F08-painel",
       "pr": null,
       "docs": "docs/features/F08-painel/",
       "latestReport": null
