@@ -1,11 +1,12 @@
 import express from 'express';
 import { query } from './db.js';
 import { session, authRouter } from './web/auth.js';
-import { page, html, sendMessagePage } from './web/layout.js';
+import { sendMessagePage } from './web/layout.js';
 
 // Routers das features: cada feature acrescenta seu import e seu app.use abaixo.
 import { organizerRouter } from './web/organizer.js'; // F02
 import './sales/index.js'; // F03 — validador de lotação (R03) + worker do gateway
+import { storefrontRouter } from './web/storefront.js'; // F04
 
 export function createApp() {
   const app = express();
@@ -29,11 +30,7 @@ export function createApp() {
   app.use(session);
   app.use(authRouter);
   app.use(organizerRouter);
-
-  // Vitrine provisória (substituída pela F04)
-  app.get('/', (req, res) => {
-    res.type('html').send(page({ title: 'Vitrine', user: req.user, body: html`<p>Nenhum evento à venda.</p>` }));
-  });
+  app.use(storefrontRouter);
 
   app.use((req, res) => sendMessagePage(res, 404, 'Página não encontrada', 'Página não encontrada.', req.user));
 
