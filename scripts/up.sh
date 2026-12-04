@@ -6,4 +6,4 @@ docker compose up -d --build --wait
 echo
 echo "Catraca no ar:"
 echo "  Produto (\$WEB): http://localhost:${CATRACA_PORT:-8787}"
-echo "  API de parceiros (\$API): http://localhost:${CATRACA_PORT:-8787}/api/partner  (cabeçalho X-Api-Key, chave no README)"
+echo "  API de parceiros (\$API): http://localhost:${CATRACA_PORT:-8787}   (rotas em \$API/api/partner/..., cabeçalho X-Api-Key; chave no README)"
