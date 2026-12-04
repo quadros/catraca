@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T16:21:48.949Z",
+  "updatedAt": "2026-12-04T16:22:22.212Z",
   "statusLegend": {
     "todo": "não iniciada",
     "in_progress": "em implementação",
@@ -43,8 +43,8 @@
       "id": "F04",
       "name": "Vitrine e Meus ingressos",
       "wave": "W4",
-      "status": "todo",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F04-vitrine",
       "pr": null,
       "docs": "docs/features/F04-vitrine/",
       "latestReport": null
@@ -53,8 +53,8 @@
       "id": "F05",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "todo",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F05-api-parceiros",
       "pr": null,
       "docs": "docs/features/F05-api-parceiros/",
       "latestReport": null
