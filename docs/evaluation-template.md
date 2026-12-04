@@ -1,6 +1,6 @@
 # Template de relatório de avaliação
 
-Arquivo: `docs/features/Fxx-nome/reports/AAAA-MM-DD-HHMM-<commit curto>.md` (um arquivo novo por avaliação; nunca editar depois do commit).
+Arquivo: `docs/features/Fxx-nome/reports/AAAA-MM-DD-eval-NN.md` (NN sequencial por feature; um arquivo novo por avaliação; nunca editar depois do commit).
 
 ```markdown
 # Avaliação Fxx — <nome da feature>
