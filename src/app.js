@@ -9,6 +9,7 @@ import './sales/index.js'; // F03 — validador de lotação (R03) + worker do g
 import { storefrontRouter } from './web/storefront.js'; // F04
 import { partnerRouter } from './partner/api.js'; // F05
 import './web/checkin.js'; // F06 — seção e rota de check-in
+import './web/panel.js'; // F08 — seção Painel da página de gestão
 
 export function createApp() {
   const app = express();
