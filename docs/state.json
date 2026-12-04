@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T16:17:19.271Z",
+  "updatedAt": "2026-12-04T16:17:27.088Z",
   "statusLegend": {
     "todo": "não iniciada",
     "in_progress": "em implementação",
@@ -33,8 +33,8 @@
       "id": "F03",
       "name": "Motor de vendas",
       "wave": "W3",
-      "status": "todo",
-      "branch": null,
+      "status": "in_review",
+      "branch": "feat/F03-motor-vendas",
       "pr": null,
       "docs": "docs/features/F03-motor-vendas/",
       "latestReport": null
