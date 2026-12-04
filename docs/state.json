@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T16:30:46.378Z",
+  "updatedAt": "2026-12-04T16:38:31.305Z",
   "statusLegend": {
     "todo": "não iniciada",
     "in_progress": "em implementação",
@@ -63,38 +63,38 @@
       "id": "F06",
       "name": "Check-in",
       "wave": "W5",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feat/F06-checkin",
-      "pr": null,
+      "pr": "https://github.com/quadros/catraca/pull/7",
       "docs": "docs/features/F06-checkin/",
-      "latestReport": null
+      "latestReport": "docs/features/F06-checkin/reports/2026-12-04-eval-01.md"
     },
     {
       "id": "F07",
       "name": "Cancelamento de evento",
       "wave": "W5",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feat/F07-cancelamento",
-      "pr": null,
+      "pr": "https://github.com/quadros/catraca/pull/8",
       "docs": "docs/features/F07-cancelamento/",
-      "latestReport": null
+      "latestReport": "docs/features/F07-cancelamento/reports/2026-12-04-eval-01.md"
     },
     {
       "id": "F08",
       "name": "Painel do evento",
       "wave": "W5",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feat/F08-painel",
-      "pr": null,
+      "pr": "https://github.com/quadros/catraca/pull/6",
       "docs": "docs/features/F08-painel/",
-      "latestReport": null
+      "latestReport": "docs/features/F08-painel/reports/2026-12-04-eval-01.md"
     },
     {
       "id": "F09",
       "name": "Integração e entrega",
       "wave": "W6",
-      "status": "todo",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feat/F09-integracao",
       "pr": null,
       "docs": "docs/features/F09-integracao/",
       "latestReport": null
