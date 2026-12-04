@@ -32,3 +32,13 @@ Atualiza ao recarregar a página.
 ## Testes
 `test/panel.test.js`: cenário do fluxo (3 confirmados a 100+100+150 → R$ 350,00), pendente e recusado, check-in (via SQL ou
 serviço), estornado (via SQL, já que o cancelamento é da F07) fora da receita, canais web e partner, organizador B → 404.
+
+## Decisões durante a implementação
+- O `<section>` que envolve o painel usa `id="event-panel"` (sem o prefixo `panel-`), para que só os seis `<dd>`
+  casem com `id="panel-[a-z]+"` (leitura do contrato) e cada `<dd>` contenha apenas o valor.
+- Rótulos em `<dt>` (texto exato), valores em `<dd>`; Receita formatada com `formatBRL` (`R$ 1.234,56`).
+- Check-in é contado só em ingresso `confirmed` com `checked_in_at` preenchido: um ingresso estornado/cancelado que
+  tenha `checked_in_at` não conta em Check-ins (segue a SQL da tabela de definições).
+- O painel aparece em qualquer status do evento (rascunho, publicado, cancelado); em evento cancelado, Vagas
+  disponíveis = 0 via `seatsFor` (R05).
+- Check-in (F06) e estorno/cancelamento (F07) são da mesma wave: os testes simulam esses estados via SQL.
