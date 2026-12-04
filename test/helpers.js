@@ -88,3 +88,36 @@ export async function eventually(fn, { timeout = 5000, interval = 25 } = {}) {
   }
   return last;
 }
+
+// ---------- eventos (F02) ----------
+import { toDatetimeLocal } from '../src/format.js';
+
+/** datetime-local daqui a N dias (padrão 30) */
+export const futureLocal = (days = 30) => toDatetimeLocal(new Date(Date.now() + days * 86_400_000));
+export const pastLocal = (days = 1) => toDatetimeLocal(new Date(Date.now() - days * 86_400_000));
+
+/** Cria evento pela interface como o organizador logado em `c`. Retorna o id. */
+export async function createEventVia(c, overrides = {}) {
+  const form = { name: unique('Evento '), venue: 'Bar do Teste', startsAt: futureLocal(), capacity: '5', price: '100,00', ...overrides };
+  const r = await c.post('/organizer/events', { form });
+  if (r.status !== 302) throw new Error(`criação falhou: ${r.status} ${r.text.slice(0, 300)}`);
+  return { id: r.location.split('/').pop(), name: form.name, form };
+}
+
+export async function publishVia(c, id) {
+  const r = await c.post(`/organizer/events/${id}/publish`);
+  if (r.status !== 302) throw new Error(`publicação falhou: ${r.status}`);
+}
+
+/** Cria e publica. */
+export async function publishedEvent(c, overrides = {}) {
+  const ev = await createEventVia(c, overrides);
+  await publishVia(c, ev.id);
+  return ev;
+}
+
+export async function orgClient(base, who = 'orgA') {
+  const c = client(base);
+  await c.login(SEED[who]);
+  return c;
+}
