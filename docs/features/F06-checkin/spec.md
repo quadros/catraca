@@ -33,3 +33,13 @@ O `FOR UPDATE` no ingresso impede dois check-ins simultâneos do mesmo código d
 `test/checkin.test.js`: as cinco mensagens na ordem (inclui código de outro evento e evento cancelado via SQL direto,
 já que o cancelamento é da F07), segunda entrada → já utilizado, código minúsculo/espaços, ingresso de parceiro (canal
 `partner`) e de vitrine (`web`), `checkedIn` refletido em `getTicket`, organizador B → 404.
+
+## Decisões durante a implementação
+- **Rota sem novo `app.use`**: `src/web/checkin.js` pendura `POST /organizer/events/:id/checkin` no `organizerRouter`
+  (F02), já montado; em `src/app.js` entra só o import (menos conflito com F07/F08 em paralelo).
+- **Código vazio** (só espaços) após a normalização → `Ingresso inválido para este evento`, sem consultar o banco.
+- **Lock**: `SELECT … FROM tickets t JOIN events e … FOR UPDATE OF t` — trava só o ingresso e lê o status do evento
+  na mesma consulta. O cancelamento (F07), que atualiza os ingressos, espera o lock e vice-versa.
+- **Resultado** em `<p id="checkin-result" data-result="invalid|event_cancelled|not_confirmed|already_used|ok">` e
+  o formulário segue disponível depois do envio (status HTTP 200 em todos os cinco resultados).
+- **Ingresso recusado/cancelado/estornado** em evento não cancelado cai em "Ingresso não confirmado" (status ≠ `confirmed`).
