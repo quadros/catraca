@@ -1,0 +1,103 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-04T16:06:35.215Z",
+  "statusLegend": {
+    "todo": "não iniciada",
+    "in_progress": "em implementação",
+    "in_review": "aguardando/em avaliação",
+    "changes_requested": "reprovada, em correção",
+    "done": "aprovada e na main"
+  },
+  "features": [
+    {
+      "id": "F01",
+      "name": "Plataforma e acesso",
+      "wave": "W1",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F01-plataforma/",
+      "latestReport": null
+    },
+    {
+      "id": "F02",
+      "name": "Eventos do organizador",
+      "wave": "W2",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F02-eventos/",
+      "latestReport": null
+    },
+    {
+      "id": "F03",
+      "name": "Motor de vendas",
+      "wave": "W3",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F03-motor-vendas/",
+      "latestReport": null
+    },
+    {
+      "id": "F04",
+      "name": "Vitrine e Meus ingressos",
+      "wave": "W4",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F04-vitrine/",
+      "latestReport": null
+    },
+    {
+      "id": "F05",
+      "name": "API de parceiros",
+      "wave": "W4",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F05-api-parceiros/",
+      "latestReport": null
+    },
+    {
+      "id": "F06",
+      "name": "Check-in",
+      "wave": "W5",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F06-checkin/",
+      "latestReport": null
+    },
+    {
+      "id": "F07",
+      "name": "Cancelamento de evento",
+      "wave": "W5",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F07-cancelamento/",
+      "latestReport": null
+    },
+    {
+      "id": "F08",
+      "name": "Painel do evento",
+      "wave": "W5",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F08-painel/",
+      "latestReport": null
+    },
+    {
+      "id": "F09",
+      "name": "Integração e entrega",
+      "wave": "W6",
+      "status": "todo",
+      "branch": null,
+      "pr": null,
+      "docs": "docs/features/F09-integracao/",
+      "latestReport": null
+    }
+  ]
+}
