@@ -6,6 +6,7 @@ import { page, html, sendMessagePage } from './web/layout.js';
 // Routers das features: cada feature acrescenta seu import e seu app.use abaixo.
 import { organizerRouter } from './web/organizer.js'; // F02
 import './sales/index.js'; // F03 — validador de lotação (R03) + worker do gateway
+import { partnerRouter } from './partner/api.js'; // F05
 
 export function createApp() {
   const app = express();
@@ -22,7 +23,7 @@ export function createApp() {
   });
 
   // ---- API de parceiros (JSON, sem sessão) ----
-  // (F05 monta aqui: app.use('/api/partner', partnerRouter))
+  app.use('/api/partner', partnerRouter); // F05
 
   // ---- Web (HTML com sessão) ----
   app.use(express.urlencoded({ extended: false }));
