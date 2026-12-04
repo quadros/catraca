@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T16:14:28.000Z",
+  "updatedAt": "2026-12-04T16:15:02.768Z",
   "statusLegend": {
     "todo": "não iniciada",
     "in_progress": "em implementação",
@@ -23,8 +23,8 @@
       "id": "F02",
       "name": "Eventos do organizador",
       "wave": "W2",
-      "status": "todo",
-      "branch": null,
+      "status": "in_review",
+      "branch": "feat/F02-eventos",
       "pr": null,
       "docs": "docs/features/F02-eventos/",
       "latestReport": null
