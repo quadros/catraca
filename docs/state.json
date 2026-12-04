@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T16:38:31.305Z",
+  "updatedAt": "2026-12-04T16:46:02.402Z",
   "statusLegend": {
     "todo": "não iniciada",
     "in_progress": "em implementação",
@@ -93,11 +93,11 @@
       "id": "F09",
       "name": "Integração e entrega",
       "wave": "W6",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feat/F09-integracao",
-      "pr": null,
+      "pr": "https://github.com/quadros/catraca/pull/9",
       "docs": "docs/features/F09-integracao/",
-      "latestReport": null
+      "latestReport": "docs/features/F09-integracao/reports/2026-12-04-eval-01.md"
     }
   ]
 }
