@@ -41,3 +41,19 @@ Rota desconhecida sob `/api/partner` (com chave válida) → `404 {"error":"not_
 `test/partner-api.test.js`: 401 nas três rotas (sem cabeçalho e chave errada), formato da listagem, rascunho fora, ordem dos
 erros da compra (inclui JSON malformado), 202, consulta de ingresso de canal web e partner, `ticket_not_found`, pendente ocupa
 vaga e recusa libera (cartão 0004 com escala reduzida), 30 compras HTTP simultâneas em 2+ eventos de lotação 5 → 5×202 + 25×409.
+
+## Decisões durante a implementação
+- **Corpo independente do `Content-Type`**: o router lê o corpo como JSON qualquer que seja o `Content-Type`
+  (`express.json({ type: () => true })`). Assim um corpo que não é JSON (ex.: form-urlencoded, ou `curl -d` sem
+  `-H Content-Type`) vira `422 invalid_request` em vez de ser ignorado silenciosamente.
+- **Erros do parser → 422**: qualquer erro 4xx do body-parser (JSON malformado, corpo grande demais — limite padrão de
+  100 kB —, charset não suportado) responde `422 {"error":"invalid_request"}`. Erros inesperados respondem
+  `500 {"error":"internal_error"}` (mesmo formato do handler global de `/api/`).
+- **Corpo válido apenas como objeto**: `[]`, `null`, string ou número no corpo → 422. `cardNumber` precisa ser string
+  com exatamente 16 dígitos (número JSON é rejeitado); `buyerEmail` usa a mesma validação do motor (F03).
+- **Chave vazia** (`X-Api-Key:` sem valor) é tratada como ausente → 401. A comparação usa SHA-256 dos dois lados antes do
+  `timingSafeEqual`, para não vazar o tamanho da chave nem lançar erro com tamanhos diferentes.
+- **JSON malformado em rota desconhecida** (com chave válida) responde 422, porque o parser roda antes do roteamento
+  (ordem do plano: chave → parser → rotas → 404). Rota desconhecida com corpo legível ou sem corpo → `404 not_found`.
+- **Ingresso do canal web nos testes**: como a F04 corre em paralelo, o teste cria o ingresso web chamando
+  `purchase({ channel: 'web', userId })` do motor (F03) e o consulta pela API.
