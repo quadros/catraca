@@ -36,3 +36,16 @@ Depois do cancelamento, sem código extra nas outras features: `listOnSale`/`get
 `test/cancel.test.js`: confirmados → refunded, pendentes → cancelled, declined intocado; resposta tardia (cartão 0003 com
 escala reduzida) não muda `cancelled`; cancelar rascunho/cancelado → erro; edição e publicação depois → rejeitadas;
 `listOnSale` sem o evento; `purchase` → `event_not_available`; `seatsFor` = 0; organizador B → 404.
+
+## Decisões durante a implementação
+- **Registro da rota**: `src/web/cancel.js` acrescenta `POST /organizer/events/:id/cancel` ao `organizerRouter` (F02)
+  em vez de criar um router próprio; `src/app.js` só ganha uma linha de import (menos conflito com F06/F08 na W5).
+- **Resposta de erro (409)**: re-renderiza a página de gestão (`renderManagePage`, status 409) com a mensagem
+  `Somente eventos publicados podem ser cancelados` na lista de erros, recarregando o evento — assim a página mostra o
+  status atual (ex.: `Cancelado`, sem `cancel-form`). Evento inexistente/de outro dono: 404 via `ownedEvent`.
+- **Seção `cancel` em rascunho**: não renderiza nada (só aparece para publicado ou cancelado).
+- **`updated_at`**: o cancelamento também atualiza `events.updated_at` e `tickets.updated_at` das linhas alteradas.
+- **Retorno do serviço**: `cancelEvent` devolve `{ ok: false, notFound: true }` para inexistente/outro dono (mesmo
+  padrão de `publishEvent`), além de `{ ok: false, error }` e `{ ok: true, refunded, cancelled }` (contagens).
+- **Charges pendentes no gateway** não são apagadas: o worker ainda entrega a resposta, que `applyGatewayResult`
+  descarta por o ingresso não estar mais `pending` (coberto pelo teste de resposta tardia).
