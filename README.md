@@ -69,9 +69,10 @@ Cada feature tem uma pasta com `spec.md`, `plan.md`, `contract.md` e `reports/` 
 
 ### Waves paralelas
 
-- **W4 — F04 ∥ F05:** [PR #4](https://github.com/quadros/catraca/pull/4) (commits 16:23:08–16:24:19 UTC) e
+- **W4 — F04 ∥ F05:** [PR #4](https://github.com/quadros/catraca/pull/4) (commits de implementação 16:23:08–16:24:19 UTC) e
   [PR #5](https://github.com/quadros/catraca/pull/5) (16:23:30–16:24:29 UTC). Cada PR tem o primeiro commit anterior ao último do outro.
-- **W5 — F06 ∥ F07 ∥ F08:** [PR #7](https://github.com/quadros/catraca/pull/7) (16:32:00–16:33:00),
+  Depois da implementação, cada PR ainda recebeu o commit do relatório de avaliação e o merge da `main`, que aparecem mais tarde na lista.
+- **W5 — F06 ∥ F07 ∥ F08:** [PR #7](https://github.com/quadros/catraca/pull/7) (commits de implementação 16:32:00–16:33:00 UTC),
   [PR #8](https://github.com/quadros/catraca/pull/8) (16:31:55–16:33:18) e [PR #6](https://github.com/quadros/catraca/pull/6)
   (16:31:53–16:33:06). Os primeiros commits ficam todos antes dos últimos commits dos outros.
 
