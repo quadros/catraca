@@ -2,7 +2,8 @@ import express from 'express';
 import { requireParticipant } from './auth.js';
 import { page, html, errorList, sendMessagePage, formatBRL, formatDateTime } from './layout.js';
 import { listOnSale, getOnSale } from '../events/repo.js';
-import { purchase, seatsFor, seatsForMany } from '../sales/engine.js';
+import { purchase, seatsFor, seatsForMany, listTicketsByUser } from '../sales/engine.js';
+import { STATUS_LABELS as TICKET_STATUS_LABELS } from '../sales/status.js';
 
 const SOLD_OUT = 'Ingressos esgotados';
 const MSG_CARD = 'O número do cartão deve ter 16 dígitos';
@@ -108,5 +109,25 @@ storefrontRouter.post('/events/:id/purchase', requireParticipant, async (req, re
       return await renderEventPage(req, res, event, { status: 409, errors: [SOLD_OUT] });
     }
     return notAvailable(req, res);
+  } catch (err) { next(err); }
+});
+
+storefrontRouter.get('/my/tickets', requireParticipant, async (req, res, next) => {
+  try {
+    const tickets = await listTicketsByUser(req.user.id);
+    const body = tickets.length === 0
+      ? html`<p id="no-tickets">Você ainda não tem ingressos</p>`
+      : html`
+        <table id="my-tickets">
+          <thead><tr><th>Evento</th><th>Data</th><th>Status</th><th>Código</th></tr></thead>
+          <tbody>${tickets.map((t) => html`
+            <tr class="ticket" data-ticket-id="${t.id}">
+              <td class="ticket-event">${t.eventName}</td>
+              <td class="ticket-date">${formatDateTime(t.eventStartsAt)}</td>
+              <td class="ticket-status">${TICKET_STATUS_LABELS[t.status] ?? t.status}</td>
+              <td class="ticket-code">${t.code}</td>
+            </tr>`)}</tbody>
+        </table>`;
+    res.type('html').send(page({ title: 'Meus ingressos', user: req.user, body }));
   } catch (err) { next(err); }
 });
