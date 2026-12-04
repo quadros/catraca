@@ -4,7 +4,8 @@ import { session, authRouter } from './web/auth.js';
 import { page, html, sendMessagePage } from './web/layout.js';
 
 // Routers das features: cada feature acrescenta seu import e seu app.use abaixo.
-import { organizerRouter } from './web/organizer.js'; // F01 (provisório) → F02
+import { organizerRouter } from './web/organizer.js'; // F02
+import './sales/index.js'; // F03 — validador de lotação (R03) + worker do gateway
 
 export function createApp() {
   const app = express();
