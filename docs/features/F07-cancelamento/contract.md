@@ -1,7 +1,7 @@
 # F07 — Cancelamento de evento · Contrato
 
 ## Pré-requisitos de ambiente
-- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `BASE=API=http://localhost:3000`, `KEY` do README.
+- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `BASE=API=http://localhost:8787`, `KEY` do README.
 - A em `a.jar`, B em `b.jar`. Evento `E3` de A publicado (lotação 5, R$ 50,00).
 
 ## Itens verificáveis

@@ -1,7 +1,7 @@
 # F02 — Eventos do organizador · Contrato
 
 ## Pré-requisitos de ambiente
-- Produto no ar no commit avaliado (`./scripts/up.sh`), `BASE=http://localhost:3000`.
+- Produto no ar no commit avaliado (`./scripts/up.sh`), `BASE=http://localhost:8787`.
 - Sessões por cookie jar: `curl -c a.jar -d 'email=org.a@catraca.dev&password=catraca123' $BASE/login`
   (idem `b.jar` para `org.b@…`, `p.jar` para `participante@…`).
 - Datas: `FUT` = data do mês seguinte em `AAAA-MM-DDTHH:MM`; `PAST` = ontem.

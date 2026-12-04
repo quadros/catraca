@@ -1,0 +1,47 @@
+import express from 'express';
+import { query } from './db.js';
+import { session, authRouter } from './web/auth.js';
+import { page, html, sendMessagePage } from './web/layout.js';
+
+// Routers das features: cada feature acrescenta seu import e seu app.use abaixo.
+import { organizerRouter } from './web/organizer.js'; // F01 (provisório) → F02
+
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.set('etag', false);
+
+  app.get('/health', async (req, res) => {
+    try {
+      await query('SELECT 1');
+      res.json({ ok: true });
+    } catch {
+      res.status(503).json({ ok: false });
+    }
+  });
+
+  // ---- API de parceiros (JSON, sem sessão) ----
+  // (F05 monta aqui: app.use('/api/partner', partnerRouter))
+
+  // ---- Web (HTML com sessão) ----
+  app.use(express.urlencoded({ extended: false }));
+  app.use(session);
+  app.use(authRouter);
+  app.use(organizerRouter);
+
+  // Vitrine provisória (substituída pela F04)
+  app.get('/', (req, res) => {
+    res.type('html').send(page({ title: 'Vitrine', user: req.user, body: html`<p>Nenhum evento à venda.</p>` }));
+  });
+
+  app.use((req, res) => sendMessagePage(res, 404, 'Página não encontrada', 'Página não encontrada.', req.user));
+
+  // eslint-disable-next-line no-unused-vars
+  app.use((err, req, res, next) => {
+    console.error(err);
+    if (req.path.startsWith('/api/')) return res.status(500).json({ error: 'internal_error' });
+    sendMessagePage(res, 500, 'Erro', 'Algo deu errado. Tente novamente.', req.user);
+  });
+
+  return app;
+}

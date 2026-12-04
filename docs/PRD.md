@@ -160,8 +160,8 @@ Regra de ouro do handoff: uma feature só começa quando tudo o que ela consome 
 Convenção: `Fxx-ACnn` é critério da própria feature; `X-Fpp-Fcc-nn` é cross-feature (provedor `Fpp`, consumidor `Fcc`) e fica mapeado no contrato do consumidor. Cada critério cita as regras do brief que verifica.
 
 ### F01 — Plataforma e acesso
-- **F01-AC01** Em um clone limpo, `./scripts/up.sh` sobe banco e aplicação, aplica migrações e roda a seed, sem outro passo; `http://localhost:3000/health` responde 200.
-- **F01-AC02** `./scripts/down.sh` encerra tudo o que a subida iniciou: a porta 3000 não responde e `docker ps` não lista containers do projeto.
+- **F01-AC01** Em um clone limpo, `./scripts/up.sh` sobe banco e aplicação, aplica migrações e roda a seed, sem outro passo; `http://localhost:8787/health` responde 200.
+- **F01-AC02** `./scripts/down.sh` encerra tudo o que a subida iniciou: a porta 8787 não responde e `docker ps` não lista containers do projeto.
 - **F01-AC03** Subir de novo depois de derrubar funciona sem erro, inclusive a seed (idempotente), e as credenciais da seed continuam válidas.
 - **F01-AC04** `./scripts/gates.sh` roda testes automatizados (em container, sem portas fixas) e termina com código 0.
 - **F01-AC05** Participante cria conta com nome, e-mail e senha, entra e sai; e-mail repetido e campos vazios são rejeitados com mensagem.

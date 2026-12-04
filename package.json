@@ -1,0 +1,19 @@
+{
+  "name": "catraca",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catraca — venda de ingressos para eventos pequenos",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/migrate.js && node src/seed.js && node src/server.js",
+    "migrate": "node src/migrate.js",
+    "seed": "node src/seed.js",
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node --test --test-reporter=spec test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

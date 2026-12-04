@@ -12,7 +12,7 @@ Wave W1. Consome: nada. Critérios: F01-AC01…AC08 (ver `docs/PRD.md`).
 
 ### Harness
 - `docker-compose.yml` com `name: catraca`, serviços `db` (healthcheck `pg_isready`) e `app`
-  (`depends_on: db: condition: service_healthy`, porta `3000:3000`, healthcheck em `/health`).
+  (`depends_on: db: condition: service_healthy`, porta `${CATRACA_PORT:-8787}:3000` (host 8787 por padrão), healthcheck em `/health`).
 - O container `app` executa `node src/migrate.js && node src/seed.js && node src/server.js`.
 - `scripts/up.sh`: `docker compose up -d --build --wait` e imprime os endereços. Falha se o app não ficar saudável.
 - `scripts/down.sh`: `docker compose down --remove-orphans "$@"` (aceita `--volumes`).

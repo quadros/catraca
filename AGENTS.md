@@ -7,7 +7,7 @@ Leia isto antes de qualquer tarefa neste repositório. Ferramentas que leem outr
 
 | Ação | Comando | Observações |
 |---|---|---|
-| Subir tudo (com seed) | `./scripts/up.sh` | Docker Compose, projeto `catraca`; produto e API em `http://localhost:3000` |
+| Subir tudo (com seed) | `./scripts/up.sh` | Docker Compose, projeto `catraca`; produto e API em `http://localhost:8787` |
 | Derrubar tudo | `./scripts/down.sh` | encerra containers e rede do projeto (o volume do banco fica) |
 | Gates | `./scripts/gates.sh` | sintaxe + testes automatizados em containers isolados, sem portas no host; pode rodar em paralelo em vários worktrees |
 | Fluxo do avaliador (API) | `./scripts/flow.sh` | exige o produto no ar (`up.sh`); entregue pela F09 |
@@ -30,7 +30,7 @@ Requisitos na máquina: Docker, Git, Node.js LTS (só para tooling opcional; o p
 6. **Gates verdes antes de abrir PR**: `./scripts/gates.sh` precisa passar.
 7. **Não altere o contrato fixo** da API de parceiros nem os textos exatos das mensagens do brief
    (check-in, "Ingressos esgotados", códigos de erro).
-8. **Agentes em paralelo** não rodam `up.sh` (porta 3000 é única); usem `gates.sh`, que é isolado.
+8. **Agentes em paralelo** não rodam `up.sh` (porta 8787 é única); usem `gates.sh`, que é isolado.
 9. `desafio.md` não é versionado.
 
 ## Arquitetura (resumo)
@@ -47,7 +47,7 @@ Requisitos na máquina: Docker, Git, Node.js LTS (só para tooling opcional; o p
   conta vagas e insere o ingresso. Cancelamento e edição de lotação travam a mesma linha.
 - Gateway simulado: cada cobrança vira linha em `gateway_charges` com `respond_at`; o worker entrega
   as respostas vencidas e o motor só muda ingresso que ainda está `pending`.
-- Variáveis: `DATABASE_URL`, `PORT` (3000), `PARTNER_API_KEY` (padrão documentado no README),
+- Variáveis: `DATABASE_URL`, `PORT` (3000 dentro do container; no host, `CATRACA_PORT`, padrão 8787), `PARTNER_API_KEY` (padrão documentado no README),
   `GATEWAY_DELAY_SCALE` (1 no modo padrão; testes usam valor menor), `GATEWAY_POLL_MS`.
 
 ## Mapa dos artefatos

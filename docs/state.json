@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T16:06:35.215Z",
+  "updatedAt": "2026-12-04T16:14:28.000Z",
   "statusLegend": {
     "todo": "não iniciada",
     "in_progress": "em implementação",
@@ -13,11 +13,11 @@
       "id": "F01",
       "name": "Plataforma e acesso",
       "wave": "W1",
-      "status": "todo",
-      "branch": null,
-      "pr": null,
+      "status": "done",
+      "branch": "feat/F01-plataforma",
+      "pr": "https://github.com/quadros/catraca/pull/1",
       "docs": "docs/features/F01-plataforma/",
-      "latestReport": null
+      "latestReport": "docs/features/F01-plataforma/reports/2026-12-04-eval-01.md"
     },
     {
       "id": "F02",
