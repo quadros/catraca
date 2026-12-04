@@ -1,7 +1,7 @@
 # F06 — Check-in · Contrato
 
 ## Pré-requisitos de ambiente
-- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `BASE=http://localhost:3000`, `KEY` do README.
+- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `BASE=http://localhost:8787`, `KEY` do README.
 - Sessões: A em `a.jar`, B em `b.jar`, participante novo em `u.jar` (cadastro). Evento `E1` de A publicado, lotação 3.
 - Check-in: `ci() { curl -b a.jar -s -d "code=$2" $BASE/organizer/events/$1/checkin | grep -o 'id="checkin-result"[^<]*<' ; }`.
 

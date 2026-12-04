@@ -1,7 +1,7 @@
 # F05 — API de parceiros · Contrato
 
 ## Pré-requisitos de ambiente
-- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `API=http://localhost:3000`, `KEY` = chave do README
+- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `API=http://localhost:8787`, `KEY` = chave do README
   (`catraca-partner-key-2026`).
 - Organizador A em `a.jar` cria/publica eventos pela gestão (F02). `H=(-H "X-Api-Key: $KEY")`.
 

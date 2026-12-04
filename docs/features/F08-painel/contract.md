@@ -1,7 +1,7 @@
 # F08 — Painel do evento · Contrato
 
 ## Pré-requisitos de ambiente
-- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `BASE=API=http://localhost:3000`, `KEY` do README.
+- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `BASE=API=http://localhost:8787`, `KEY` do README.
 - A em `a.jar`, B em `b.jar`, participante novo em `u.jar`.
 - Leitura do painel: `panel() { curl -b a.jar -s $BASE/organizer/events/$1 | grep -oE 'id="panel-[a-z]+">[^<]*' ; }`.
 

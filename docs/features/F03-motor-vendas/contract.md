@@ -1,7 +1,7 @@
 # F03 — Motor de vendas · Contrato
 
 ## Pré-requisitos de ambiente
-- Produto no ar no commit avaliado (`./scripts/up.sh`) — modo padrão, sem variáveis extras. `BASE=http://localhost:3000`.
+- Produto no ar no commit avaliado (`./scripts/up.sh`) — modo padrão, sem variáveis extras. `BASE=http://localhost:8787`.
 - Organizador A logado em `a.jar` (ver contrato F02). Eventos criados e publicados pela página de gestão (F02).
 - CLI: `S="docker compose exec -T app node src/tools/sales.js"`.
 

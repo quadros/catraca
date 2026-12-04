@@ -4,7 +4,7 @@ Wave W6. Consome F06, F07, F08 (e, por elas, todas as anteriores) já integradas
 Critérios: F09-AC01…AC03, X-F06-F09-01, X-F07-F09-01, X-F08-F09-01.
 
 ## `scripts/flow.sh` + `scripts/flow.mjs`
-Automatiza, contra o produto no ar (`BASE`/`API` padrão `http://localhost:3000`, `KEY` padrão do README), os passos do
+Automatiza, contra o produto no ar (`BASE`/`API` padrão `http://localhost:8787`, `KEY` padrão do README), os passos do
 Fluxo do avaliador verificáveis por HTTP. Node.js LTS puro (`fetch`), sem dependências; o `flow.sh` só chama
 `node scripts/flow.mjs`. Usa formulários e cookies como um navegador faria (login, criação, publicação, edição, check-in,
 cancelamento) e a API de parceiros. Cada verificação imprime `ok`/`FALHOU` com o valor observado; termina com código ≠ 0 se

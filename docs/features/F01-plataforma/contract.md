@@ -3,9 +3,9 @@
 Acordo entre implementador e avaliador. O avaliador executa cada item e registra PASS/FAIL com evidência.
 
 ## Pré-requisitos de ambiente
-- Docker em execução; Git; bash; curl. Nenhuma outra instância do projeto usando a porta 3000.
+- Docker em execução; Git; bash; curl. Nenhuma outra instância do projeto usando a porta 8787.
 - Executar a partir de um **clone limpo** do commit avaliado (`git clone <repo> /tmp/x && cd /tmp/x && git checkout <sha>`).
-- `BASE=http://localhost:3000`.
+- `BASE=http://localhost:8787`.
 
 ## Itens verificáveis
 

@@ -1,7 +1,7 @@
 # F04 — Vitrine e Meus ingressos · Contrato
 
 ## Pré-requisitos de ambiente
-- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `BASE=http://localhost:3000`.
+- Produto no ar no commit avaliado (`./scripts/up.sh`), modo padrão. `BASE=http://localhost:8787`.
 - Organizador A em `a.jar` cria/publica eventos pela gestão (F02). `FUT` = data do mês seguinte.
 - Participante novo criado pelo cadastro (F01) em `u.jar`: `curl -c u.jar -d "name=Ana&email=ana+$RANDOM@ex.com&password=segredo1" $BASE/signup`.
 

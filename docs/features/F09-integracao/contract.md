@@ -1,7 +1,7 @@
 # F09 — Integração e entrega · Contrato
 
 ## Pré-requisitos de ambiente
-- **Clone limpo** do commit avaliado (na `main`), Docker, Node.js LTS, curl. Porta 3000 livre.
+- **Clone limpo** do commit avaliado (na `main`), Docker, Node.js LTS, curl. Porta 8787 livre.
 
 ## Itens verificáveis
 
@@ -14,7 +14,7 @@
 | C09-05 | Verificação manual na interface (navegador ou curl) dos passos visuais 5, 7 e 11 do Fluxo do avaliador | conforme o fluxo |
 | C09-06 | README: `grep -E '^## ' README.md` | seções Como rodar, Endereços, Credenciais, Mapa dos artefatos, Decisões, Regras de entrega; links dos PRs das waves W4 e W5 |
 | C09-07 | `node -e` lendo `docs/state.json`: toda feature `done` e `existsSync(report)` | verdadeiro para F01–F08 (F09 é registrada após esta avaliação) |
-| C09-08 | `./scripts/gates.sh`; `./scripts/down.sh`; `curl -m 3 localhost:3000/health`; `docker ps --filter label=com.docker.compose.project=catraca -q`; `./scripts/up.sh` e login de A | gates 0; curl falha; lista vazia; sobe de novo e login `302` |
+| C09-08 | `./scripts/gates.sh`; `./scripts/down.sh`; `curl -m 3 localhost:8787/health`; `docker ps --filter label=com.docker.compose.project=catraca -q`; `./scripts/up.sh` e login de A | gates 0; curl falha; lista vazia; sobe de novo e login `302` |
 
 ## Mapeamento critério → itens
 
