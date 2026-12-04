@@ -25,3 +25,15 @@ O número do cartão aceita espaços digitados (removidos antes de validar); qua
 `test/storefront.test.js`: vitrine pública (rascunho ausente, publicado presente), página 404 de rascunho, compra do participante
 (pendente → confirmado com escala reduzida), Meus ingressos com evento/status/código, outro participante não vê, esgotado na página
 e na tentativa (409), cartão inválido (422, nada criado), recusa devolve a vaga exibida, visitante não compra (302 login).
+
+## Decisões durante a implementação
+- **Organizador que posta compra**: `requireParticipant` responde **403** ("Acesso restrito a participantes"); nada é criado.
+- **Cartão inválido em evento inexistente/rascunho**: o motor devolve `invalid_request` primeiro, mas a página web não tem
+  evento para reexibir; a rota responde **404** "Evento não disponível" (o 422 com a mensagem vale para evento à venda).
+- **422 e 409 reexibem a página do evento** com a mensagem em `#form-errors`; no 409 (e em qualquer reexibição sem vaga) a área
+  de compra mostra `Ingressos esgotados` no lugar do formulário.
+- **Página do evento esgotado**: além do `#sold-out` na área de compra, a linha de vagas mostra `Ingressos esgotados`
+  (em vez de `Vagas disponíveis: 0`), igual à vitrine.
+- **Página 404** de evento não disponível não mostra nenhum dado do evento (nome, local etc.).
+- **Ordem da vitrine**: a de `listOnSale()` (data de início, depois criação).
+- Status desconhecido em Meus ingressos (não deve ocorrer) é exibido como o valor bruto.
