@@ -8,6 +8,7 @@ import { organizerRouter } from './web/organizer.js'; // F02
 import './sales/index.js'; // F03 — validador de lotação (R03) + worker do gateway
 import { storefrontRouter } from './web/storefront.js'; // F04
 import { partnerRouter } from './partner/api.js'; // F05
+import './web/checkin.js'; // F06 — seção e rota de check-in
 
 export function createApp() {
   const app = express();
